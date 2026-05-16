@@ -1,0 +1,299 @@
+/* === BAUHAUS RETRO === */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --black: #111111;
+  --white: #f5f0e8;
+  --red: #d62828;
+  --yellow: #f5a623;
+  --blue: #1b4f8a;
+  --grey: #2a2a2a;
+  --light-grey: #3a3a3a;
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --font-mono: 'Share Tech Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === HEADER === */
+header {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  position: relative;
+}
+
+.header-bar {
+  height: 8px;
+  background: var(--yellow);
+  margin-bottom: 1.5rem;
+}
+
+.header-bar.red {
+  background: var(--red);
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  letter-spacing: 0.08em;
+  line-height: 0.9;
+  color: var(--white);
+}
+
+h1 span {
+  color: var(--yellow);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  color: var(--yellow);
+  border-left: 4px solid var(--red);
+  padding-left: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+/* === MAIN LAYOUT === */
+main {
+  flex: 1;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* === SCOREBOARD === */
+#scoreboard {
+  background: var(--grey);
+  border: 2px solid var(--yellow);
+  padding: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+thead th {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--yellow);
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 2px solid var(--red);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--light-grey);
+  transition: background 0.15s;
+}
+
+tbody tr:hover {
+  background: var(--light-grey);
+}
+
+tbody td {
+  padding: 0.5rem 0.6rem;
+}
+
+tbody tr:first-child td {
+  color: var(--yellow);
+  font-weight: bold;
+}
+
+.rank {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--red);
+  width: 2rem;
+}
+
+.elo-val {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--white);
+}
+
+.streak-pos { color: #4caf50; }
+.streak-neg { color: var(--red); }
+.streak-zero { color: #888; }
+
+/* === PANELS === */
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .panels { grid-template-columns: 1fr; }
+}
+
+#add-player,
+#log-match {
+  background: var(--grey);
+  border: 2px solid var(--blue);
+  padding: 1.5rem;
+}
+
+/* === FORMS === */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+input[type="text"],
+select {
+  background: var(--black);
+  color: var(--white);
+  border: 2px solid var(--light-grey);
+  padding: 0.6rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  width: 100%;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--yellow);
+}
+
+input::placeholder {
+  color: #666;
+}
+
+button {
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  padding: 0.7rem 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  align-self: flex-start;
+}
+
+button:hover {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.vs {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--red);
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+/* === MESSAGES === */
+.error {
+  color: var(--red);
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+  min-height: 1rem;
+}
+
+.result {
+  color: #4caf50;
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+  min-height: 1rem;
+}
+
+/* === HISTORY === */
+#history {
+  background: var(--grey);
+  border: 2px solid var(--light-grey);
+  padding: 1.5rem;
+}
+
+#history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+#history-list::-webkit-scrollbar {
+  width: 4px;
+}
+#history-list::-webkit-scrollbar-track { background: var(--black); }
+#history-list::-webkit-scrollbar-thumb { background: var(--red); }
+
+#history-list li {
+  font-size: 0.82rem;
+  color: #ccc;
+  padding: 0.35rem 0.5rem;
+  border-left: 3px solid var(--blue);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+#history-list li .match-winner { color: var(--yellow); font-weight: bold; }
+#history-list li .match-delta { color: #4caf50; font-size: 0.75rem; }
+#history-list li .match-time { color: #555; font-size: 0.72rem; white-space: nowrap; }
+
+.empty-state {
+  color: #555;
+  font-size: 0.85rem;
+  padding: 0.5rem;
+}
+
+/* === FOOTER === */
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #444;
+  border-top: 2px solid var(--grey);
+}
+
+/* === ELO CHANGE FLASH === */
+@keyframes flash-green {
+  0% { background: rgba(76,175,80,0.3); }
+  100% { background: transparent; }
+}
+@keyframes flash-red {
+  0% { background: rgba(214,40,40,0.3); }
+  100% { background: transparent; }
+}
+.flash-win { animation: flash-green 1s ease-out; }
+.flash-loss { animation: flash-red 1s ease-out; }

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TABLE TENNIS ELO LEAGUE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-bar"></div>
+    <h1>TABLE TENNIS<br><span>ELO LEAGUE</span></h1>
+    <div class="header-bar red"></div>
+  </header>
+
+  <main>
+    <!-- SCOREBOARD -->
+    <section id="scoreboard">
+      <h2>SCOREBOARD</h2>
+      <table id="leaderboard">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>PLAYER</th>
+            <th>ELO</th>
+            <th>W</th>
+            <th>L</th>
+            <th>STREAK</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+    </section>
+
+    <div class="panels">
+      <!-- ADD PLAYER -->
+      <section id="add-player">
+        <h2>ADD PLAYER</h2>
+        <form id="player-form">
+          <input type="text" id="player-name" placeholder="PLAYER NAME" maxlength="20" autocomplete="off" />
+          <button type="submit">ADD</button>
+        </form>
+        <div id="player-error" class="error"></div>
+      </section>
+
+      <!-- LOG MATCH -->
+      <section id="log-match">
+        <h2>LOG MATCH</h2>
+        <form id="match-form">
+          <select id="winner-select">
+            <option value="">WINNER</option>
+          </select>
+          <div class="vs">VS</div>
+          <select id="loser-select">
+            <option value="">LOSER</option>
+          </select>
+          <button type="submit">LOG</button>
+        </form>
+        <div id="match-error" class="error"></div>
+        <div id="match-result" class="result"></div>
+      </section>
+    </div>
+
+    <!-- MATCH HISTORY -->
+    <section id="history">
+      <h2>MATCH HISTORY</h2>
+      <ul id="history-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>DYNAMIC ELO · BAUHAUS MMXXVI</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
