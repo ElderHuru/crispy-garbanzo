@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i),cv=$('c');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=matchMedia('(pointer:coarse)').matches;
 let R3;try{R3=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance',stencil:false})}catch(e){noWebGL();throw e}
-function noWebGL(){$('body').innerHTML='<p>Nettleseren din får ikke startet 3D-grafikk (WebGL). Prøv en annen nettleser, eller slå på maskinvareakselerasjon.</p>';$('menu').hidden=true}
+function noWebGL(){$('body').innerHTML='<p>Nettleseren din får ikke startet 3D-grafikk (WebGL). Prøv en annen nettleser, eller slå på maskinvareakselerasjon.</p>';$('btns').hidden=true;$('panel').hidden=false;document.body.classList.add('ready')}
 R3.shadowMap.enabled=true;R3.shadowMap.type=THREE.PCFSoftShadowMap;R3.outputColorSpace=THREE.LinearSRGBColorSpace;R3.info.autoReset=false;
 const camr=new THREE.PerspectiveCamera(50,1,.03,1500);
 

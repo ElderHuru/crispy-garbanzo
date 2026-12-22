@@ -68,8 +68,8 @@ const sun=new THREE.DirectionalLight('#fff',3),near=new THREE.DirectionalLight('
 /* wx: {over 0..1 skydekke, sun høyeste solhøyde, warm fargetone} */
 function lighting(t,wx,T){const o=wx.over,[a,b,k]=keyAt(KEY,t),[p,q,j]=keyAt(OVER,t),m=(i,s,u)=>s.lerpColors(a[i],b[i],k).lerp(kd.lerpColors(p[u],q[u],j),o);
   m(1,SU.top.value,1);m(2,SU.mid.value,2);m(3,SU.hor.value,3);if(wx.tint)for(const c of[SU.top.value,SU.mid.value])c.multiply(wx.tint);
-  U.uGlow.value.lerpColors(a[4],b[4],k).lerp(kc.set('#e9ecf4'),o*.75);sun.color.copy(U.uGlow.value);sun.intensity=mix(a[5],b[5],k)*mix(1,.16,o)*(wx.power||1);hemi.color.lerpColors(a[6],b[6],k).lerp(kc.set('#c2cfe2'),o*.7);
-  const nt=smooth(1.03,1.26,t);hemi.intensity=mix(a[7],b[7],k)*mix(1,1.28,o*(1-nt));hemi.groundColor.copy(SU.hor.value).lerp(kc.set('#d5deee'),.62).multiplyScalar(mix(.92,.42,nt));U.uSky.value.copy(hemi.color).multiplyScalar(hemi.intensity);
+  U.uGlow.value.lerpColors(a[4],b[4],k).lerp(kc.set('#e9ecf4'),o*.75);sun.color.copy(U.uGlow.value);sun.intensity=mix(a[5],b[5],k)*(Math.pow(1-o,1.35)*.96+.04)*(wx.power||1);hemi.color.lerpColors(a[6],b[6],k).lerp(kc.set('#c2cfe2'),o*.7);
+  const nt=smooth(1.03,1.26,t);hemi.intensity=mix(a[7],b[7],k)*mix(1,1.62,o*(1-nt));hemi.groundColor.copy(SU.hor.value).lerp(kc.set('#d5deee'),.62).multiplyScalar(mix(.92,.42,nt));U.uSky.value.copy(hemi.color).multiplyScalar(hemi.intensity);
   U.uFog.value.copy(SU.hor.value).lerp(SU.mid.value,.58).multiplyScalar(mix(.95,.86,nt));
   /* sola går fra sørøst til sørvest og blir gradvis høyere utover vinteren */
   const u=clamp(t,0,1.1),az=mix(.86,-.86,u),el=mix(.075,wx.sun,Math.pow(Math.sin(clamp(u,0,1)*Math.PI),.8))-Math.max(0,t-.93)*.62;SU.night.value=nt;SU.disc.value=t>1.12?0:1;SU.over.value=o;SU.aur.value=(wx.aurora||0)*smooth(1.12,1.3,t);

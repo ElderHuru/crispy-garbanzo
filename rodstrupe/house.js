@@ -1,5 +1,5 @@
 /* Huset, vedskjulet, gjerdet og alt som står i hagen. Hver ting som fuglen kan sitte på legges i PERCH. */
-const woodM=mat({map:TX.wood,normalMap:TX.woodN,vertexColors:true},{snow:.8}),paintM=mat({vertexColors:true,roughness:.62,normalMap:TX.woodN,normalScale:new THREE.Vector2(.35,.35)},{snow:.78});
+const woodM=mat({map:TX.wood,normalMap:TX.woodN,vertexColors:true},{snow:.8}),dryM=mat({map:TX.wood,normalMap:TX.woodN,normalScale:new THREE.Vector2(.5,.5),vertexColors:true}),paintM=mat({vertexColors:true,roughness:.62,normalMap:TX.woodN,normalScale:new THREE.Vector2(.35,.35)},{snow:.78});
 const metalM=mat({vertexColors:true,roughness:.38,metalness:.55},{snow:.7}),stoneM=mat({map:TX.stone,normalMap:TX.stoneN,vertexColors:true,roughness:1},{snow:.8}),clothM=mat({vertexColors:true,roughness:1,side:THREE.DoubleSide},{snow:.55});
 const capM=mat({color:'#e9eef8',roughness:.86},{snow:1.25}); // ren snø på ting
 const PERCH=[],perch=(x,y,z,o={})=>PERCH.push({x,y,z,...o});
@@ -93,10 +93,10 @@ function setRoof(k){const{w,d,eave,ridge}=HOUSE;roofT=k>.32?.10+.26*k:0;roofSnow
 
 /* ---------- Fuglebrett ---------- */
 FEED.y=FEED.g+1.58;
-{const k=.44,o=M(FEED.x,FEED.y,FEED.z,0,.28),T=[],a=(g,x,y,z,c,rz=0)=>T.push([g,o.clone().multiply(M(x*k,y*k,z*k,0,0,rz)),c]),p=(w,h,d)=>plank(w*k,h*k,d*k);
- T.push([cyl(.034,.042,1.75,10),M(FEED.x,FEED.y-.86,FEED.z),'#8d7560']);for(const s of[-1,1])T.push([...rod([FEED.x,FEED.y-.30,FEED.z],[FEED.x+s*.2,FEED.y-.02,FEED.z],.013),'#8d7560']);
+{const k=.44,o=M(FEED.x,FEED.y,FEED.z,0,.28),T=[],DRY=[],a=(g,x,y,z,c,rz=0)=>(rz||y>1?T:DRY).push([g,o.clone().multiply(M(x*k,y*k,z*k,0,0,rz)),c]),p=(w,h,d)=>plank(w*k,h*k,d*k);
+ T.push([cyl(.034,.042,1.75,10),M(FEED.x,FEED.y-.895,FEED.z),'#8d7560']);for(const s of[-1,1])T.push([...rod([FEED.x,FEED.y-.30,FEED.z],[FEED.x+s*.2,FEED.y-.02,FEED.z],.013),'#8d7560']);
  a(p(1.5,.06,1.1),0,0,0,'#c39a6c');for(const s of[-1,1]){a(p(1.5,.12,.05),0,.06,s*.55,'#94714c');a(p(.05,.12,1.1),s*.75,.06,0,'#94714c');for(let i=0;i<5;i++)a(p(.215,.035,1.56),s*(.09+i*.185),1.20-i*.132,0,['#7a4a30','#85523a','#6d4029'][i%3],-s*.62);for(const z of[-1,1])a(p(.06,.92,.06),s*.66,.45,z*.46,'#94714c')}a(p(.12,.06,1.6),0,1.26,0,'#6d4029');
- castIn(mesh(merge(T),woodM,scene),'near');for(const s of[-1,1]){const q=put(o,s*.47*k,.965*k,0);slab(q.x,q.y,q.z,.232,.062,.352,0,.28,-s*.62)}
+ castIn(mesh(merge(T),woodM,scene),'near');castIn(mesh(merge(DRY),dryM,scene),'near');for(const s of[-1,1]){const q=put(o,s*.47*k,.965*k,0);slab(q.x,q.y,q.z,.232,.062,.352,0,.28,-s*.62)}
  FEED.sit=[[-.42,.34],[.42,.34],[-.42,-.34],[.42,-.34]].map(([x,z])=>put(o,x*k,.035*k+.004,z*k));for(const q of FEED.sit)perch(q.x,q.y,q.z,{food:1});{const q=put(o,0,1.32*k+.03,.5*k);perch(q.x,q.y,q.z)}
  FEED.seed=[...Array(6)].map((_,i)=>put(o,(-.34+(i%3)*.34)*k,.045*k,(i<3?-.16:.14)*k))}
 

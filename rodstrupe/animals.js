@@ -60,7 +60,7 @@ function bird(o,lod=0){const root=new THREE.Group(),body=new THREE.Group();root.
   const wings=[-1,1].map(s=>{const g=new THREE.Group(),w=new THREE.Group();g.scale.x=s;g.add(w);body.add(g);const im=new THREE.InstancedMesh(featherG,fm,list.length);im.castShadow=true;im.receiveShadow=true;im.frustumCulled=false;list.forEach((q,i)=>im.setColorAt(i,C(q.c)));w.add(im);
     /* arm: fyldig fremkant dekket av små fjær */const arm=mesh(ball(1,12,8),mat({color:o.covert,roughness:1}),w),hand=mesh(ball(1,12,8),arm.material,w);return{w,im,arm,hand}});
   const tl=new THREE.InstancedMesh(featherG,fm,10);tl.castShadow=true;tl.frustumCulled=false;for(let i=0;i<10;i++)tl.setColorAt(i,C(o.flight[i%2]));const tail=new THREE.Group();tail.position.set(0,.203,-.205);tail.add(tl);body.add(tail);
-  const yv=new V3(.94,.34,-.16).normalize(),zv=new V3(.23,.27,.90),xv=yv.clone().cross(zv).normalize();zv.copy(xv).cross(yv);const qF=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xv,yv,zv)),qS=new THREE.Quaternion(),pF=new V3(.121*Math.pow(fat,.8),.312,.056),pS=new V3(.066,.342,.036);
+  const yv=new V3(.94,.34,-.16).normalize(),zv=new V3(.135,.27,.91),xv=yv.clone().cross(zv).normalize();zv.copy(xv).cross(yv);const qF=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xv,yv,zv)),qS=new THREE.Quaternion(),pF=new V3(.127*Math.pow(fat,.8),.312,.050),pS=new V3(.066,.342,.036);
   castIn(root,'near');
   let key='',fan=-1;const mm=new THREE.Matrix4(),e=new THREE.Euler(),sc=new V3(),AL=.115,HL=.088;
   /* p: open 0..1, flap skuldervinkel, fold håndledd 0..1, twist vridning, sweep fremover, pitch, hy/hp hode, fan, sing, tail, puff, crouch 0..1, legs 0..1 inntrukket, blink */
@@ -80,7 +80,7 @@ function bird(o,lod=0){const root=new THREE.Group(),body=new THREE.Group();root.
         arm.visible=hand.visible=k>.25;const t=smooth(.25,.7,k);arm.position.set(wx*.5,.004,wz*.5+.004);arm.rotation.y=-aa;arm.scale.set(AL*.56*t,.0125*t,.020*t);hand.position.set(wx+hx*HL*.42,.002,wz+hz*HL*.42+.004);hand.rotation.y=-ha;hand.scale.set(HL*.52*t,.008*t,.0135*t)}}
     for(const{w}of wings){e.set(-p.pitch*.92+(p.twist||0),0,p.flap,'XYZ');qS.setFromEuler(e);w.quaternion.slerpQuaternions(qF,qS,k);w.position.lerpVectors(pF,pS,k);if(k<.5)w.position.x+=puff*.006;if(p.lift)w.position.y+=p.lift*(1-k)}
     if(Math.abs(fan-p.fan)>.004){fan=p.fan;for(let i=0;i<10;i++){const j=i-4.5;e.set(0,j*(.026+p.fan*.105),j*mix(.13,.03,p.fan));mm.makeRotationFromEuler(e);const L=o.tail*(1-Math.abs(Math.abs(j)-2.6)*.018);mm.scale(sc.set(.044,L*.9,L));mm.setPosition(j*.0054,(i%2)*.0014-Math.abs(j)*mix(.0052,.0018,p.fan),0);tl.setMatrixAt(i,mm)}tl.instanceMatrix.needsUpdate=true}
-    tail.rotation.set(-.10+(p.tail||0)-k*.12,0,p.tailRoll||0)}
+    tail.rotation.set(-.10+(p.tail||0)-k*.52,0,p.tailRoll||0)}
   pose({open:0,flap:0,pitch:0,hy:0,hp:0,fan:0});scene.add(root);return{root,body,pose,fur:f,cfg:o,
     /* færre skall når fuglen er liten på skjermen */detail(q){const n=clamp(Math.round(shells*q),4,shells);f.geometry.setDrawRange(0,n*f.per)}}}
 
@@ -109,10 +109,10 @@ function avatar(b,seed=1){const s={open:0,ph:0,amp:0,fold:0,pitch:0,hy:0,hp:0,hy
     /* hopp: kort fraspark, kast og landing */
     const h=q.hop||0,hopAir=h>.34?(h-.34)/.66:0,hy0=h?Math.max(0,4*hopAir*(1-hopAir)):0,push=h&&h<.34?Math.sin(h/.34*Math.PI):0;D('crouch',!air&&s.settle>.42?.85:0,s.settle>.42?40:9);
     const peck=q.peck||0,pk=peck>0?Math.sin(peck*Math.PI):0,cr=Math.max(s.crouch,bob*.62,push*.8,pk*.30,al*.12,s.sleep*.55);
-    const wantP=air?(land?mix(.42,-.34,land):resting?.82:clamp(.72-q.vy*.075,.26,1.18)):h?.26:pk?.02:.02-sing*.16-al*.10+s.sleep*.10;D('pitch',wantP,air?9:12);const pitch=s.pitch+pk*.74+bob*.16;
-    D('roll',air?clamp(-(q.turn||0)*.20,-.85,.85):0,7);D('fan',air?(land?1:clamp(.30+Math.abs(s.roll)*.7+(q.vy<-1&&!dive?.35:0),.1,1)):.04+sing*.08,12);
+    const wantP=air?(land?mix(.42,-.34,land):resting?.74:clamp(.62-q.vy*.075,.22,1.15)):h?.26:pk?.02:.02-sing*.16-al*.10+s.sleep*.10;D('pitch',wantP,air?9:12);const pitch=s.pitch+pk*.74+bob*.16;
+    D('roll',air?clamp(-(q.turn||0)*.20,-.85,.85):0,7);D('fan',air?(land?1:clamp(.38+Math.abs(s.roll)*.7+(q.vy<-1&&!dive?.35:0),.1,1)):.04+sing*.08,12);
     const vib=sing*Math.sin(T*58)*.03;b.pose({open:s.open,flap,fold:s.fold,sweep:Math.sin(a)*.34*s.amp+(land?.35:0)-(dive?.25:0),twist:-Math.sin(a)*.34*s.amp+(land?-.55*land:0),pitch,hy:s.hy*(1-pk),hp:(air?-pitch*.70:s.hp)-sing*.46+vib+pk*.52+(h?-.22:0),
-      fan:s.fan,sing:sing*(.35+.65*Math.abs(Math.sin(T*23+Math.sin(T*7)*3))),tail:(air?-land*.55+Math.cos(a)*.05*s.amp:bob*.28+fl*.55+sing*.16+vib*1.2-pk*.15),tailRoll:air?s.roll*-.35:0,puff,crouch:cr,legs:s.tuck,reach:s.reach-(h?hy0*.25:0),foot:0,blink:lid,
+      fan:s.fan,sing:sing*(.35+.65*Math.abs(Math.sin(T*23+Math.sin(T*7)*3))),tail:(air?-land*.12+Math.cos(a)*.05*s.amp:bob*.28+fl*.55+sing*.16+vib*1.2-pk*.15),tailRoll:air?s.roll*-.35:0,puff,crouch:cr,legs:s.tuck,reach:s.reach-(h?hy0*.25:0),foot:0,blink:lid,
       dy:air?-Math.cos(a+.7)*.013*s.amp:hy0*.17,roll:sh*Math.sin(s.shake*62)*.16,lift:fl*.045});
     return s}
   return{act,s}}

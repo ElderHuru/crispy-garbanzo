@@ -62,8 +62,8 @@ const SH={
  furV:`attribute float sh;attribute vec3 comb;attribute float hw;varying float vSh;varying vec2 vF;uniform vec2 uHead;uniform vec3 uPiv;uniform float uLen;
  vec3 turn(vec3 p,float w){float a=uHead.y*w,c=cos(a),n=sin(a);p=vec3(p.x,c*p.y-n*p.z,n*p.y+c*p.z);a=uHead.x*w;c=cos(a);n=sin(a);return vec3(c*p.x+n*p.z,p.y,c*p.z-n*p.x);}
  `,
- furF:`vec2 q=vF*uCells;q.x+=mod(floor(q.y),2.)*.5;vec2 id=floor(q),fr=fract(q)-.5;float hh=h13(vec3(id,3.));
-  if(vSh>.01&&(hh*.75+.3<vSh||length(fr*vec2(1.,.75))>.62*(1.-vSh)+.1))discard;
+ furF:`vec2 q=vF*uCells,fw=fwidth(q);float far=smoothstep(.22,.75,max(min(fw.x,4.),fw.y));q.x+=mod(floor(q.y),2.)*.5;vec2 id=floor(q),fr=fract(q)-.5;float hh=h13(vec3(id,3.)),ig=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+  if(vSh>.01&&(mix(hh,.30+ig*.5,far)*.75+.3<vSh||length(fr*vec2(1.,.75))>mix(.62*(1.-vSh)+.1,1.,far)))discard;hh=mix(hh,.5,far);
   diffuseColor.rgb*=mix(.5,1.18,vSh)*(.86+.28*hh);`,
  /* bakken: snøen har en tykkelse per hjørne (vT) og smelter først der den er tynnest */
  ground:`
@@ -98,7 +98,7 @@ const SH={
  /* løv og greiner mellom kameraet og fuglen løses opp, så du ser fuglen når den gjemmer seg */
  seeThrough:`if(uEye.w>0.){vec3 ea=uEye.xyz-cameraPosition;float es=dot(vW-cameraPosition,ea)/dot(ea,ea);if(es<.97){float ed=length(vW-cameraPosition-ea*max(es,0.));
   float ig=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(smoothstep(.42,.12,ed)*uEye.w*1.05>ig)discard;}}`,
- snow:s=>`{vec3 wn=inverseTransformDirection(normal,viewMatrix);float nz=texture2D(uN,vW.xz*.9+vW.y*.37).r+(texture2D(uN,vW.zx*3.7+vW.y).g-.5)*.4;
+ snow:s=>`{vec3 wn=inverseTransformDirection(nonPerturbedNormal,viewMatrix);float nz=texture2D(uN,vW.xz*.9+vW.y*.37).r+(texture2D(uN,vW.zx*3.7+vW.y).g-.5)*.4;
   float k=smoothstep(.22,.5,wn.y+(nz-.5)*1.0+(${s.toFixed(2)}-1.)*.6+(min(uSnow,1.)-1.)*1.5)*step(.02,uSnow);
   diffuseColor.rgb=mix(diffuseColor.rgb*mix(1.,.72,uWet),vec3(.90,.93,.985),k);normal=normalize(normal+(viewMatrix*vec4((nz-.5)*.5*k,.2*k,0.,0.)).xyz);}`,
  /* snø slipper lyset litt gjennom seg: varm kant mot sola, blå dybde i skyggen */
@@ -168,7 +168,7 @@ const TX={
   boards:tex(512,512,(g,w,h)=>{g.fillStyle='#7f271c';g.fillRect(0,0,w,h);for(let i=0;i<8;i++){const x=i*64;g.fillStyle=`rgba(${R1()<.5?'255,120,80':'30,0,0'},${R1()*.12})`;g.fillRect(x,0,64,h);for(let k=0;k<70;k++){g.fillStyle=`rgba(${R1()<.7?'36,5,0':'255,150,120'},${R1()*.13})`;g.fillRect(x+R1()*62,R1()*h,1+R1()*1.5,20+R1()*190)}
     g.fillStyle='rgba(18,0,0,.62)';g.fillRect(x-1,0,4,h);g.fillStyle='rgba(18,0,0,.45)';g.fillRect(x+19,0,3,h);g.fillStyle='rgba(255,140,110,.13)';g.fillRect(x+3,0,16,h);g.fillStyle='rgba(255,190,165,.28)';g.fillRect(x+3,0,1.5,h);for(const y of[40,296]){g.fillStyle='rgba(20,4,0,.6)';g.beginPath();g.arc(x+11,y+R1()*12,1.6,0,TAU);g.fill()}}
     const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'rgba(20,0,0,.16)');q.addColorStop(.25,'rgba(0,0,0,0)');q.addColorStop(.8,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(40,20,14,.42)');g.fillStyle=q;g.fillRect(0,0,w,h)},{rep:[1,1]}),
-  wood:tex(256,512,(g,w,h)=>{g.fillStyle='#e9e0d4';g.fillRect(0,0,w,h);for(let i=0;i<420;i++){g.strokeStyle=`rgba(${R1()<.62?'62,46,34':'245,232,212'},${R1()*.26})`;g.lineWidth=.5+R1()*1.8;const x=R1()*w;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+R1()*12-6,h*.3,x+R1()*12-6,h*.7,x+R1()*4,h);g.stroke()}for(let i=0;i<5;i++){const x=R1()*w,y=R1()*h;for(let r=9;r>1;r-=2){g.strokeStyle='rgba(50,32,20,.5)';g.lineWidth=1.2;g.beginPath();g.ellipse(x,y,r*.7,r*1.5,0,0,TAU);g.stroke()}}},{rep:[1,1]}),
+  wood:tex(256,512,(g,w,h)=>{g.fillStyle='#e9e0d4';g.fillRect(0,0,w,h);for(let i=0;i<420;i++){g.strokeStyle=`rgba(${R1()<.6?'82,62,46':'250,240,224'},${R1()*.15})`;g.lineWidth=.6+R1()*2.6;const x=R1()*w;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+R1()*12-6,h*.3,x+R1()*12-6,h*.7,x+R1()*4,h);g.stroke()}for(let i=0;i<5;i++){const x=R1()*w,y=R1()*h;for(let r=9;r>1;r-=2){g.strokeStyle='rgba(50,32,20,.5)';g.lineWidth=1.2;g.beginPath();g.ellipse(x,y,r*.7,r*1.5,0,0,TAU);g.stroke()}}},{rep:[1,1]}),
   bark:tex(256,512,(g,w,h)=>{g.fillStyle='#75675a';g.fillRect(0,0,w,h);for(let i=0;i<950;i++){const s=R1()<.58;g.fillStyle=`rgba(${s?'30,23,19':'188,172,154'},${R1()*.3})`;const x=R1()*w,y=R1()*h,b=1+R1()*5,l=10+R1()*46;g.beginPath();g.ellipse(x,y,b,l,R1()*.16-.08,0,TAU);g.fill()}for(let i=0;i<46;i++){g.fillStyle=`rgba(150,160,120,${R1()*.28})`;g.beginPath();g.ellipse(R1()*w,R1()*h,3+R1()*12,3+R1()*9,0,0,TAU);g.fill()}for(let i=0;i<60;i++){g.fillStyle='rgba(196,170,136,.5)';g.fillRect(R1()*w,R1()*h,6+R1()*12,1.6)}},{rep:[1,1]}),
   birch:tex(256,512,(g,w,h)=>{g.fillStyle='#e4ddd2';g.fillRect(0,0,w,h);for(let i=0;i<520;i++){g.fillStyle=`rgba(${R1()<.7?'146,126,110':'255,250,240'},${R1()*.26})`;g.fillRect(R1()*w,R1()*h,14+R1()*70,.8+R1()*1.4)}for(let i=0;i<30;i++){const x=R1()*w,y=R1()*h,a=8+R1()*34,b=2+R1()*7;g.fillStyle=`rgba(30,25,23,${.6+R1()*.4})`;g.beginPath();g.moveTo(x-a,y);g.quadraticCurveTo(x,y-b*2.2,x+a,y);g.quadraticCurveTo(x,y+b*1.4,x-a,y);g.fill();for(let k=0;k<5;k++)g.fillRect(x-a+R1()*a*2,y-b,1+R1()*2,b*2)}},{rep:[1,1]}),
   stone:tex(256,256,(g,w,h)=>{g.fillStyle='#d9d6d0';g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){g.fillStyle=`rgba(${R1()<.6?'60,58,56':'255,255,255'},${R1()*.16})`;const r=1+R1()*R1()*16;g.beginPath();g.ellipse(R1()*w,R1()*h,r,r*(.4+R1()*.6),R1()*3,0,TAU);g.fill()}},{rep:[1,1]}),
